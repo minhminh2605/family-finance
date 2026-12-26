@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Quản lý thu nhập, chi tiêu và ngân sách gia đình dễ dàng." />
+  <title>Family Finance — Quản lý tài chính gia đình</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-mark">₫</span><span>Family<span class="brand-accent">Finance</span></span></div>
+      <nav class="nav" aria-label="Điều hướng chính">
+        <button class="nav-item active" data-view="dashboard"><span>⌂</span> Tổng quan</button>
+        <button class="nav-item" data-view="transactions"><span>⇄</span> Giao dịch</button>
+        <button class="nav-item" data-view="budget"><span>◈</span> Ngân sách</button>
+        <button class="nav-item" data-view="reports"><span>◒</span> Báo cáo</button>
+      </nav>
+      <div class="sidebar-tip"><div class="tip-icon">✦</div><strong>Mẹo nhỏ</strong><p>Ghi lại giao dịch ngay khi phát sinh để luôn kiểm soát tốt ngân sách.</p></div>
+      <div class="sidebar-footer"><span class="avatar">GD</span><div><strong>Gia đình bạn</strong><small>Tài khoản cục bộ</small></div><button class="icon-btn" title="Cài đặt">⚙</button></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar"><button class="mobile-menu icon-btn" id="menuBtn">☰</button><div class="breadcrumb">Quản lý tài chính <span>/</span> <strong id="pageTitle">Tổng quan</strong></div><div class="top-actions"><span class="today" id="todayLabel"></span><button class="icon-btn" title="Thông báo">♧</button><span class="avatar">GD</span></div></header>
+
+      <section class="content-wrap">
+        <div class="welcome-row"><div><p class="eyebrow">TỔNG QUAN TÀI CHÍNH</p><h1>Xin chào, gia đình bạn <span>✦</span></h1><p class="muted">Theo dõi và làm chủ tài chính gia đình mỗi ngày.</p></div><button class="primary-btn" id="addBtn">＋ Thêm giao dịch</button></div>
+
+        <div class="month-toolbar"><button class="month-arrow" id="prevMonth">‹</button><strong id="monthLabel"></strong><button class="month-arrow" id="nextMonth">›</button><button class="outline-btn" id="thisMonth">Tháng này</button></div>
+
+        <div id="dashboardView">
+          <div class="stats-grid">
+            <article class="stat-card balance"><div class="stat-top"><span class="stat-label">Số dư hiện tại</span><span class="stat-icon">₫</span></div><strong id="balanceValue">0 ₫</strong><div class="stat-change positive" id="balanceChange">● Đang cập nhật</div></article>
+            <article class="stat-card income"><div class="stat-top"><span class="stat-label">Tổng thu nhập</span><span class="stat-icon">↗</span></div><strong id="incomeValue">0 ₫</strong><div class="stat-change positive">● Trong tháng này</div></article>
+            <article class="stat-card expense"><div class="stat-top"><span class="stat-label">Tổng chi tiêu</span><span class="stat-icon">↘</span></div><strong id="expenseValue">0 ₫</strong><div class="stat-change negative">● Trong tháng này</div></article>
+            <article class="stat-card savings"><div class="stat-top"><span class="stat-label">Tỷ lệ tiết kiệm</span><span class="stat-icon">♧</span></div><strong id="savingValue">0%</strong><div class="progress"><span id="savingProgress"></span></div><small>Mục tiêu: 20%</small></article>
+          </div>
+          <div class="dashboard-grid"><section class="panel chart-panel"><div class="panel-heading"><div><h2>Dòng tiền theo tháng</h2><p class="muted">So sánh thu nhập và chi tiêu</p></div><select id="chartYear"><option value="current">Năm nay</option></select></div><div class="legend"><span><i class="dot income-dot"></i> Thu nhập</span><span><i class="dot expense-dot"></i> Chi tiêu</span></div><div class="bar-chart" id="barChart"></div></section><section class="panel"><div class="panel-heading"><div><h2>Chi tiêu theo danh mục</h2><p class="muted">Phân bổ trong tháng</p></div><button class="text-btn" data-view="reports">Xem tất cả →</button></div><div id="categoryList" class="category-list"></div></section></div>
+          <section class="panel recent-panel"><div class="panel-heading"><div><h2>Giao dịch gần đây</h2><p class="muted">Các hoạt động mới nhất</p></div><button class="text-btn" data-view="transactions">Xem tất cả →</button></div><div class="table-wrap"><table><thead><tr><th>Giao dịch</th><th>Danh mục</th><th>Ngày</th><th class="align-right">Số tiền</th><th></th></tr></thead><tbody id="recentBody"></tbody></table><div id="emptyState" class="empty-state">Chưa có giao dịch nào. Hãy thêm giao dịch đầu tiên!</div></div></section>
+        </div>
+        <div id="transactionsView" class="secondary-view hidden"><div class="view-heading"><div><p class="eyebrow">QUẢN LÝ DỮ LIỆU</p><h2>Tất cả giao dịch</h2></div><button class="primary-btn" id="addBtn2">＋ Thêm giao dịch</button></div><section class="panel"><div class="filters"><input id="searchInput" type="search" placeholder="⌕  Tìm giao dịch..." /><select id="typeFilter"><option value="all">Tất cả loại</option><option value="income">Thu nhập</option><option value="expense">Chi tiêu</option></select><select id="categoryFilter"><option value="all">Tất cả danh mục</option></select></div><div class="table-wrap"><table><thead><tr><th>Giao dịch</th><th>Danh mục</th><th>Ngày</th><th>Loại</th><th class="align-right">Số tiền</th><th></th></tr></thead><tbody id="allBody"></tbody></table></div></section></div>
+        <div id="budgetView" class="secondary-view hidden"><div class="view-heading"><div><p class="eyebrow">KẾ HOẠCH CHI TIÊU</p><h2>Ngân sách gia đình</h2><p class="muted">Đặt giới hạn để chi tiêu có kế hoạch hơn.</p></div><button class="primary-btn" id="budgetBtn">＋ Thêm ngân sách</button></div><div id="budgetGrid" class="budget-grid"></div></div>
+        <div id="reportsView" class="secondary-view hidden"><div class="view-heading"><div><p class="eyebrow">PHÂN TÍCH</p><h2>Báo cáo chi tiêu</h2><p class="muted">Nhìn rõ tiền của bạn đang đi đâu.</p></div></div><section class="panel report-summary" id="reportSummary"></section></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modal"><div class="modal"><div class="modal-head"><div><p class="eyebrow">GIAO DỊCH MỚI</p><h2 id="modalTitle">Thêm giao dịch</h2></div><button class="close-btn" id="closeModal">×</button></div><form id="transactionForm"><input type="hidden" id="transactionId" /><div class="type-toggle"><label><input type="radio" name="type" value="expense" checked /> <span>Chi tiêu</span></label><label><input type="radio" name="type" value="income" /> <span>Thu nhập</span></label></div><label>Tên giao dịch<input required id="txName" placeholder="Ví dụ: Mua thực phẩm" /></label><div class="form-row"><label>Số tiền (₫)<input required min="1" type="number" id="txAmount" placeholder="0" /></label><label>Ngày<input required type="date" id="txDate" /></label></div><label>Danh mục<select id="txCategory"></select></label><label>Ghi chú (không bắt buộc)<textarea id="txNote" rows="3" placeholder="Thêm ghi chú..."></textarea></label><button class="primary-btn full" type="submit">Lưu giao dịch</button></form></div></div>
+  <script src="app.js"></script>
+</body>
+</html>
